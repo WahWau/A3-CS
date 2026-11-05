@@ -1,0 +1,58 @@
+openapi: 3.0.3
+info:
+  title: CrediNube API (laboratorio)
+  version: 1.0.0
+  description: API ficticia e intencionalmente vulnerable. Solo para 127.0.0.1.
+servers:
+  - url: http://127.0.0.1:3000
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+paths:
+  /api/health:
+    get:
+      summary: Estado del servicio
+      responses: { '200': { description: OK } }
+  /api/login:
+    post:
+      summary: Inicio de sesión
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                usuario: { type: string, example: ana }
+                password: { type: string, example: Ana#2026 }
+      responses:
+        '200': { description: Token JWT }
+        '401': { description: Credenciales inválidas }
+  /api/cuentas/{id}:
+    get:
+      summary: Consulta una cuenta
+      security: [{ bearer: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer, example: 101 } }
+      responses: { '200': { description: OK }, '401': { description: No autenticado } }
+  /api/clientes:
+    get:
+      summary: Busca clientes por nombre
+      security: [{ bearer: [] }]
+      parameters:
+        - { name: nombre, in: query, schema: { type: string, example: Ana Ficticia } }
+      responses: { '200': { description: OK } }
+  /api/admin/usuarios:
+    get:
+      summary: Lista usuarios (solo administradores)
+      security: [{ bearer: [] }]
+      responses: { '200': { description: OK }, '401': { description: No autenticado }, '403': { description: Prohibido } }
+  /reportes/buscar:
+    get:
+      summary: Reporte HTML
+      parameters:
+        - { name: q, in: query, schema: { type: string, example: enero } }
+      responses: { '200': { description: HTML } }

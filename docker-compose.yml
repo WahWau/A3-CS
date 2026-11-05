@@ -1,0 +1,10 @@
+# Levanta la API en un contenedor para pruebas locales (opcional).
+# Fíjate en "127.0.0.1:" — publica el puerto SOLO en tu equipo, no en la red del salón.
+services:
+  api:
+    build: ./api
+    environment:
+      HOST: 0.0.0.0
+      JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET en tu terminal (32+ caracteres)}
+    ports:
+      - "127.0.0.1:3000:3000"
