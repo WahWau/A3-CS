@@ -1,6 +1,6 @@
 # Fichas de hallazgo · CrediNube · Equipo ___
 
-Integrantes:  A = Daniella Hernández Hernández <3   B = Juan Manuel Díaz Rivas :v  C = Mauricio Hernández Quintanar
+Integrantes:  A = Daniella Hernández Hernández <3   B = Juan Manuel Díaz Rivas   C = Mauricio Hernández Quintanar
 
 Escribe con tus palabras mientras trabajas. Cada ficha responde tres preguntas:
 **¿Qué estaba mal? · ¿A quién afectaba? · ¿Qué evidencia demuestra que lo corregiste?**
@@ -13,12 +13,12 @@ Completa la tabla **antes** de buscar fallas: así sabrás qué debería pasar e
 
 | Endpoint | ¿Qué hace? | ¿Quién debería poder usarlo? | ¿Qué datos devuelve? |
 |---|---|---|---|
-| `GET /api/health` | | | |
-| `POST /api/login` | | | |
-| `GET /api/cuentas/:id` | | | |
-| `GET /api/clientes?nombre=` | | | |
-| `GET /api/admin/usuarios` | | | |
-| `GET /reportes/buscar?q=` | | | |
+| `GET /api/health` |verifa el estado del servidor  |Administradores y operadores del sistema |status del servidor |
+| `POST /api/login` | incio de sesion para los usuarios|todos los usuarios  |solo devuelve el token de sesion  |
+| `GET /api/cuentas/:id` |devuleve los datso bancarios del usuario |cada usuario deberia podeer ver su cuenta  |los datso bancarios del usuario  |
+| `GET /api/clientes?nombre=` |busca clientes  |los administradores  |datos del cliente espesificado en la busqueda |
+| `GET /api/admin/usuarios` |devuelve na lista de todos los  usuarios  |solo el admin del sistema |toda la lsiat de usuarios con su informacion complet a,(nombre de usuario, id ,administracion y rol )  |
+| `GET /reportes/buscar?q=` |busca en la paguina de reportes  |usuarios registras y  admins  |devuleve lso reportes que coincidan con la busqueda  |
 
 ¿Qué datos de CrediNube serían los más dañinos si se filtraran? ¿Por qué?
 
