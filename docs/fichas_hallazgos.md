@@ -13,14 +13,15 @@ Completa la tabla **antes** de buscar fallas: así sabrás qué debería pasar e
 
 | Endpoint | ¿Qué hace? | ¿Quién debería poder usarlo? | ¿Qué datos devuelve? |
 |---|---|---|---|
-| `GET /api/health` |verifa el estado del servidor  |Administradores y operadores del sistema |status del servidor |
-| `POST /api/login` | incio de sesion para los usuarios|todos los usuarios  |solo devuelve el token de sesion  |
-| `GET /api/cuentas/:id` |devuleve los datso bancarios del usuario |cada usuario deberia podeer ver su cuenta  |los datso bancarios del usuario  |
-| `GET /api/clientes?nombre=` |busca clientes  |los administradores  |datos del cliente espesificado en la busqueda |
-| `GET /api/admin/usuarios` |devuelve na lista de todos los  usuarios  |solo el admin del sistema |toda la lsiat de usuarios con su informacion complet a,(nombre de usuario, id ,administracion y rol )  |
-| `GET /reportes/buscar?q=` |busca en la paguina de reportes  |usuarios registras y  admins  |devuleve lso reportes que coincidan con la busqueda  |
+| `GET /api/health` | Verifica el estado del servidor  | Administradores y operadores del sistema | status del servidor |
+| `POST /api/login` | inicio de sesión para los usuarios |Todos los usuarios | Sólo el token de sesión  |
+| `GET /api/cuentas/:id` | Datos bancarios de un usuario específico | Cada usuario debería poder ver su cuenta  | Los datos bancarios del usuario  |
+| `GET /api/clientes?nombre=` | Buscador de clientes  | Administradores | Datos del cliente especificado en la búsqueda |
+| `GET /api/admin/usuarios` | Lista a los usuarios  | Administradores | Toda la lista de usuarios con su información completa (nombre de usuario, id y rol )  |
+| `GET /reportes/buscar?q=` | Buscador de reportes  | Usuarios registras y Administradores | Los reportes que coincidan con la búsqueda |
 
-¿Qué datos de CrediNube serían los más dañinos si se filtraran? ¿Por qué?
+_¿Qué datos de CrediNube serían los más dañinos si se filtraran? ¿Por qué?_
+Las cuentas bancarias e información de los usuarios como sus roles.
 
 ---
 
