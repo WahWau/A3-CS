@@ -1,6 +1,6 @@
 # Fichas de hallazgo · CrediNube · Equipo ___
 
-Integrantes:  A = ______________   B = ______________   C = ______________
+Integrantes:  A = Daniella Hernández Hernández <3   B = Juan Manuel Díaz Rivas   C = Mauricio Hernández Quintanar
 
 Escribe con tus palabras mientras trabajas. Cada ficha responde tres preguntas:
 **¿Qué estaba mal? · ¿A quién afectaba? · ¿Qué evidencia demuestra que lo corregiste?**
