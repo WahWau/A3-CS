@@ -31,18 +31,18 @@ Las cuentas bancarias e información de los usuarios como sus roles.
 | Campo | Respuesta |
 |---|---|
 | Roles | Operador: B · Evidencia: C · Revisor: A |
-| **Encontrar** — ¿Qué problemas encontraste en el `Dockerfile` y en la imagen? (lista) | |
-| ¿Cómo los encontraste? (lectura del archivo / Trivy con su ID / prueba en vivo) | |
-| Evidencia ANTES (archivos en `evidencias/`) | |
-| ¿Cuántas vulnerabilidades HIGH y CRITICAL tenía la imagen heredada? | |
-| **Interpretar** — ¿Quién podría ver el secreto? ¿Qué podría hacer con él? | |
-| ¿Por qué el mismo código es más o menos seguro según cómo se empaqueta? | |
-| **Corregir** — ¿Qué cambiaste y por qué? | |
-| Commit (código corto de `git log --oneline`) | |
-| **Verificar** — ¿Qué evidencia DESPUÉS demuestra que funciona? | |
-| ¿Cuántas HIGH y CRITICAL tiene ahora? ¿Por qué no llegó a cero? | |
-| ¿Qué NO cubre esta corrección? | |
-| Investiga (respuesta y fuente) | |
+| **Encontrar** — ¿Qué problemas encontraste en el `Dockerfile` y en la imagen? (lista) | Muchas Vulnerabilidades y Expuestos |
+| ¿Cómo los encontraste? (lectura del archivo / Trivy con su ID / prueba en vivo) | Con trivy e ID |
+| Evidencia ANTES (archivos en `evidencias/`) | [c1_antes_dockerfile.txt](./evidencias/c1_antes_dockerfile.txt) |
+| ¿Cuántas vulnerabilidades HIGH y CRITICAL tenía la imagen heredada? | 566: 545 Altas y 21 Críticas |
+| **Interpretar** — ¿Quién podría ver el secreto? ¿Qué podría hacer con él? | Cualquiera con acceso a la imagen (se guardan los pasos dockerfile; incluyendo el JWT_SECRET); podría falsificar los tokens de sesión y saltarse la autorización y permisos de la api, recursos, etc. |
+| ¿Por qué el mismo código es más o menos seguro según cómo se empaqueta? | Por los secretos filtrados, permisos de usuario, directorios y archivos empaquetados, y configuración general del empaquetado. |
+| **Corregir** — ¿Qué cambiaste y por qué? | El dockerfile se arregló, los permisos (node), versiones desactualizadas, se añadió un healthcheck. Los secretos se manejan adecuadamente desde docker-compose.yml. |
+| Commit (código corto de `git log --oneline`) |  |
+| **Verificar** — ¿Qué evidencia DESPUÉS demuestra que funciona? |  |
+| ¿Cuántas HIGH y CRITICAL tiene ahora? ¿Por qué no llegó a cero? | 45 altas. Algunas librerías recientes aún tienen vulnerabilidades. |
+| ¿Qué NO cubre esta corrección? | Son vulnerabilidades sin parches conocidos, las librerías no tienen versión de fix. |
+| Investiga (respuesta y fuente) | Cuando el autor de un paquete npm aún no publica una versión parchada, se puede solucionar temporalmente forzando una versión segura con `override`  (Gomez, M. 2026; xygeni) |
 
 ---
 
