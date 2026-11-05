@@ -21,8 +21,10 @@ ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000
 WORKDIR /app
 COPY --from=deps --chown=node:node /app/node_modules ./node_modules
 COPY --chown=node:node package.json ./
-COPY --chown=node:node src ./src   # PISTA: copia SOLO la carpeta del código, no todo el proyecto
-USER node                             # PISTA: usuario sin privilegios que ya trae la imagen oficial
+COPY --chown=node:node src ./src   
+# PISTA: copia SOLO la carpeta del código, no todo el proyecto
+USER node                             
+# PISTA: usuario sin privilegios que ya trae la imagen oficial
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=3s --retries=3 \
   CMD node -e "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
