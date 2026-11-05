@@ -21,6 +21,7 @@ Completa la tabla **antes** de buscar fallas: así sabrás qué debería pasar e
 | `GET /reportes/buscar?q=` | Buscador de reportes  | Usuarios registras y Administradores | Los reportes que coincidan con la búsqueda |
 
 _¿Qué datos de CrediNube serían los más dañinos si se filtraran? ¿Por qué?_
+
 Las cuentas bancarias e información de los usuarios como sus roles.
 
 ---
