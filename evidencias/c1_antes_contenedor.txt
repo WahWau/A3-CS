@@ -1,0 +1,4 @@
+# Archivo de entorno local (datos ficticios). ¿Debería terminar dentro de la imagen?
+JWT_SECRET=secreto123
+DB_PASSWORD=Ficticia#2026
+root
