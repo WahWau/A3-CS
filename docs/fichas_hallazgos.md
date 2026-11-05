@@ -1,4 +1,4 @@
-# Fichas de hallazgo · CrediNube · Equipo ___
+# Fichas de hallazgo · CrediNube · Equipo JDM
 
 Integrantes:  A = Daniella Hernández Hernández <3   B = Juan Manuel Díaz Rivas   C = Mauricio Hernández Quintanar
 
@@ -13,14 +13,16 @@ Completa la tabla **antes** de buscar fallas: así sabrás qué debería pasar e
 
 | Endpoint | ¿Qué hace? | ¿Quién debería poder usarlo? | ¿Qué datos devuelve? |
 |---|---|---|---|
-| `GET /api/health` | | | |
-| `POST /api/login` | | | |
-| `GET /api/cuentas/:id` | | | |
-| `GET /api/clientes?nombre=` | | | |
-| `GET /api/admin/usuarios` | | | |
-| `GET /reportes/buscar?q=` | | | |
+| `GET /api/health` | Verifica el estado del servidor  | Administradores y operadores del sistema | status del servidor |
+| `POST /api/login` | inicio de sesión para los usuarios |Todos los usuarios | Sólo el token de sesión  |
+| `GET /api/cuentas/:id` | Datos bancarios de un usuario específico | Cada usuario debería poder ver su cuenta  | Los datos bancarios del usuario  |
+| `GET /api/clientes?nombre=` | Buscador de clientes  | Administradores | Datos del cliente especificado en la búsqueda |
+| `GET /api/admin/usuarios` | Lista a los usuarios  | Administradores | Toda la lista de usuarios con su información completa (nombre de usuario, id y rol )  |
+| `GET /reportes/buscar?q=` | Buscador de reportes  | Usuarios registras y Administradores | Los reportes que coincidan con la búsqueda |
 
-¿Qué datos de CrediNube serían los más dañinos si se filtraran? ¿Por qué?
+_¿Qué datos de CrediNube serían los más dañinos si se filtraran? ¿Por qué?_
+
+Las cuentas bancarias e información de los usuarios como sus roles.
 
 ---
 
