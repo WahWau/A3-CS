@@ -12,6 +12,21 @@ function createApp() {
   const db = crearBD();
   app.use(express.json());
 
+  // ---------- Middlewares de autenticación ----------
+    function autenticar(req, res, next) {
+    const h = req.headers.authorization || '';
+    const token = h.replace('Bearer ', '');
+    if (!token) return res.status(401).json({ error: 'Falta token' });
+    req.user = jwt.verify(token, SECRET); // si falla, lanza excepción
+    next();
+  }
+
+  const requiereRol = (rol) => (req, res, next) =>
+  req.user?.rol === rol ? next() : res.status(403).json({ error: 'Prohibido' });
+
+
+
+
   // ---------- Salud ----------
   app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 
@@ -25,14 +40,6 @@ function createApp() {
     const token = jwt.sign({ sub: u.id, usuario: u.usuario, rol: u.rol }, SECRET);
     res.json({ token });
   });
-
-  function autenticar(req, res, next) {
-    const h = req.headers.authorization || '';
-    const token = h.replace('Bearer ', '');
-    if (!token) return res.status(401).json({ error: 'Falta token' });
-    req.user = jwt.verify(token, SECRET); // si falla, lanza excepción
-    next();
-  }
 
   // ---------- Cuentas ----------
   app.get('/api/cuentas/:id', autenticar, (req, res) => {
@@ -49,7 +56,7 @@ function createApp() {
   });
 
   // ---------- Administración ----------
-  app.get('/api/admin/usuarios', autenticar, (req, res) => {
+  app.get('/api/admin/usuarios', autenticar, requiereRol('admin'), (req, res) => {
     res.json(db.prepare('SELECT id, usuario, rol FROM usuarios').all());
   });
 

@@ -1,0 +1,14 @@
+=== Matriz CrediNube · 2026-11-05T16:57:33-06:00 · http://127.0.0.1:3000 ===
+GET /api/admin/usuarios (sin token)              esperado 401   obtenido 401
+GET /api/admin/usuarios (ana, rol user)          esperado 403   obtenido 403
+GET /api/admin/usuarios (admin)                  esperado 200   obtenido 200
+GET /api/cuentas/101 (ana, propia)               esperado 200   obtenido 200
+GET /api/cuentas/102 (ana, AJENA → BOLA)       esperado 403/404 obtenido 200
+GET /api/cuentas/101 (token basura)              esperado 401   obtenido 500
+
+--- SQLi: nombre=' OR '1'='1  (¿cuántos clientes devuelve?)
+[{"id":1,"nombre":"Ana Ficticia","ciudad":"Monterrey"},{"id":2,"nombre":"Luis Ejemplo","ciudad":"Puebla"},{"id":3,"nombre":"Marta Prueba","ciudad":"Mérida"},{"id":4,"nombre":"Jorge Demo","ciudad":"Tlaxcala"}]
+--- XSS: q=<script>alert(1)</script>  (¿aparece sin escapar?)
+      <p>Resultados para: <script>alert(1)</script></p>
+--- Encabezados de seguridad
+X-Powered-By: Express
