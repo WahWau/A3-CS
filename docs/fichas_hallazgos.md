@@ -38,8 +38,8 @@ Las cuentas bancarias e información de los usuarios como sus roles.
 | **Interpretar** — ¿Quién podría ver el secreto? ¿Qué podría hacer con él? | Cualquiera con acceso a la imagen (se guardan los pasos dockerfile; incluyendo el JWT_SECRET); podría falsificar los tokens de sesión y saltarse la autorización y permisos de la api, recursos, etc. |
 | ¿Por qué el mismo código es más o menos seguro según cómo se empaqueta? | Por los secretos filtrados, permisos de usuario, directorios y archivos empaquetados, y configuración general del empaquetado. |
 | **Corregir** — ¿Qué cambiaste y por qué? | El dockerfile se arregló, los permisos (node), versiones desactualizadas, se añadió un healthcheck. Los secretos se manejan adecuadamente desde docker-compose.yml. |
-| Commit (código corto de `git log --oneline`) |  |
-| **Verificar** — ¿Qué evidencia DESPUÉS demuestra que funciona? |  |
+| Commit (código corto de `git log --oneline`) | [16289e8](https://github.com/WahWau/A3-CS/tree/16289e8652a5eb34e3cf0931dee8631f66d55701) |
+| **Verificar** — ¿Qué evidencia DESPUÉS demuestra que funciona? | Los comandos con podman no encontraron el archivo .env; el usuario es node. |
 | ¿Cuántas HIGH y CRITICAL tiene ahora? ¿Por qué no llegó a cero? | 45 altas. Algunas librerías recientes aún tienen vulnerabilidades. |
 | ¿Qué NO cubre esta corrección? | Son vulnerabilidades sin parches conocidos, las librerías no tienen versión de fix. |
 | Investiga (respuesta y fuente) | Cuando el autor de un paquete npm aún no publica una versión parchada, se puede solucionar temporalmente forzando una versión segura con `override`  (Gomez, M. 2026; xygeni) |
