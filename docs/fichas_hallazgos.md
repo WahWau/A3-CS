@@ -1,4 +1,4 @@
-# Fichas de hallazgo · CrediNube · Equipo ___
+# Fichas de hallazgo · CrediNube · Equipo JDM
 
 Integrantes:  A = Daniella Hernández Hernández <3   B = Juan Manuel Díaz Rivas   C = Mauricio Hernández Quintanar
 
