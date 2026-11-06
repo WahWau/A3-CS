@@ -58,8 +58,8 @@ Las cuentas bancarias e información de los usuarios como sus roles.
 | ¿A quién afectaba y qué podía pasar? | Los usuarios con una cuenta podían acceder a la información de todos. |
 | **Corregir** — ¿Qué cambiaste y por qué? | Se añadió una función en las rutas que valida el rol de administrador cuando se requiere. |
 | Commit | [23b232b](https://github.com/WahWau/A3-CS/commit/23b232b58a598b381b01abbfc787d3d1415dd198) |
-| ¿Qué NO cubre esta corrección? | [f3_matriz_antes.txt](https://github.com/WahWau/A3-CS/blob/main/evidencias/f3_matriz_antes.txt)|
-| **Verificar** — Evidencia DESPUÉS |
+| ¿Qué NO cubre esta corrección? | [f3_matriz_antes.txt](https://github.com/WahWau/A3-CS/blob/main/evidencias/f3_matriz_antes.txt) |
+| **Verificar** — Evidencia DESPUÉS |  |
 | ¿Qué NO cubre esta corrección? | Falsificación de tokens. |
 
 ---
@@ -87,17 +87,12 @@ Las cuentas bancarias e información de los usuarios como sus roles.
 | Campo | Respuesta |
 |---|---|
 | Roles | Operador: B · Evidencia: C · Revisor: A |
-| **Encontrar** — ¿Qué alertas mostró ZAP? (nombre y riesgo) | - Cross Site Scripting (Crítica) 
-- CSP: Faulure to Define Directive with No Fallback (Medio)
-- Cabecera Content Security Policy (CSP) no configurada (Medio)
-- Falta de cabecera Anti-Clickjacking (Media)
-- El servidor divulga información mediante [...] ""X-Powered-By"" (Bajo)
-- Falta encabezado X-Content-Type-Options (Bajo) |
+| **Encontrar** — ¿Qué alertas mostró ZAP? (nombre y riesgo) | Cross Site Scripting (Crítica), CSP: Failure to Define Directive with No Fallback (Medio), Cabecera Content Security Policy (CSP) no configurada (Medio), Falta de cabecera Anti-Clickjacking (Media), El servidor divulga información mediante [...] ""X-Powered-By"" (Bajo), Falta encabezado X-Content-Type-Options (Bajo) |
 | Evidencia ANTES (reporte ZAP; archivo en `evidencias/`) | [f3_zap_alertas_antes.png](https://github.com/WahWau/A3-CS/blob/main/evidencias/f3_zap_alertas_antes.png) |
 | **Interpretar** — ¿A quién afecta: al servidor o al usuario que abre el enlace? ¿Qué podría pasar? | A la persona que abre el enlace, podría extraer las contraseñas o datos del usuario y redirigirlas a otro sitio. |
-| **Corregir** — ¿Qué cambiaste y por qué? | Escapado de caracteres utilizados en scripts e implementación de Helmet.  |
+| **Corregir** — ¿Qué cambiaste y por qué? | Escapado de caracteres utilizados en scripts e implementación de Helmet. |
 | Commit | (df443ec)[https://github.com/WahWau/A3-CS/commit/df443ecb5f10fedbd4caae290846b0bd1df5e950] |
-| **Verificar** — Evidencia DESPUÉS (reporte ZAP y pruebas S11–S13; archivos en `evidencias/`) | |
+| **Verificar** — Evidencia DESPUÉS (reporte ZAP y pruebas S11–S13; archivos en `evidencias/`) | [c4_zap_despues.html](https://github.com/WahWau/A3-CS/blob/main/evidencias/c4_zap_despues.html), [c4_pruebas_despues.txt](https://github.com/WahWau/A3-CS/blob/main/evidencias/c4_pruebas_despues.txt) |
 | ¿Qué alerta quedó en el reporte DESPUÉS? ¿Es verdadera, falso positivo o informativa? | Directiva Wildcard, de riesgo medio (ID 10055-4); es verdadera. |
 | Investiga (respuesta y fuente) | Ocurre cuando se implementa la cabecera Content-Security-Policy pero no se configura o se hace de forma deficiente (zaproxt.org, 2026). |
 
