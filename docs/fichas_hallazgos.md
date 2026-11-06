@@ -1,6 +1,6 @@
 # Fichas de hallazgo · CrediNube · Equipo JDM
 
-Integrantes:  A = Daniella Hernández Hernández <3   B = Juan Manuel Díaz Rivas   C = Mauricio Hernández Quintanar
+Integrantes:  A = Daniella Hernández Hernández   B = Juan Manuel Díaz Rivas   C = Mauricio Hernández Quintanar <3
 
 Escribe con tus palabras mientras trabajas. Cada ficha responde tres preguntas:
 **¿Qué estaba mal? · ¿A quién afectaba? · ¿Qué evidencia demuestra que lo corregiste?**
@@ -87,14 +87,19 @@ Las cuentas bancarias e información de los usuarios como sus roles.
 | Campo | Respuesta |
 |---|---|
 | Roles | Operador: B · Evidencia: C · Revisor: A |
-| **Encontrar** — ¿Qué alertas mostró ZAP? (nombre y riesgo) | |
-| Evidencia ANTES (reporte ZAP) | |
-| **Interpretar** — ¿A quién afecta: al servidor o al usuario que abre el enlace? ¿Qué podría pasar? | |
-| **Corregir** — ¿Qué cambiaste y por qué? | |
-| Commit | |
-| **Verificar** — Evidencia DESPUÉS (reporte ZAP y pruebas S11–S13) | |
-| ¿Qué alerta quedó en el reporte DESPUÉS? ¿Es verdadera, falso positivo o informativa? | |
-| Investiga (respuesta y fuente) | |
+| **Encontrar** — ¿Qué alertas mostró ZAP? (nombre y riesgo) | - Cross Site Scripting (Crítica) 
+- CSP: Faulure to Define Directive with No Fallback (Medio)
+- Cabecera Content Security Policy (CSP) no configurada (Medio)
+- Falta de cabecera Anti-Clickjacking (Media)
+- El servidor divulga información mediante [...] ""X-Powered-By"" (Bajo)
+- Falta encabezado X-Content-Type-Options (Bajo) |
+| Evidencia ANTES (reporte ZAP; archivo en `evidencias/`) | [f3_zap_alertas_antes.png](https://github.com/WahWau/A3-CS/blob/main/evidencias/f3_zap_alertas_antes.png) |
+| **Interpretar** — ¿A quién afecta: al servidor o al usuario que abre el enlace? ¿Qué podría pasar? | A la persona que abre el enlace, podría extraer las contraseñas o datos del usuario y redirigirlas a otro sitio. |
+| **Corregir** — ¿Qué cambiaste y por qué? | Escapado de caracteres utilizados en scripts e implementación de Helmet.  |
+| Commit | (df443ec)[https://github.com/WahWau/A3-CS/commit/df443ecb5f10fedbd4caae290846b0bd1df5e950] |
+| **Verificar** — Evidencia DESPUÉS (reporte ZAP y pruebas S11–S13; archivos en `evidencias/`) | |
+| ¿Qué alerta quedó en el reporte DESPUÉS? ¿Es verdadera, falso positivo o informativa? | Directiva Wildcard, de riesgo medio (ID 10055-4); es verdadera. |
+| Investiga (respuesta y fuente) | Ocurre cuando se implementa la cabecera Content-Security-Policy pero no se configura o se hace de forma deficiente (zaproxt.org, 2026). |
 
 ---
 
