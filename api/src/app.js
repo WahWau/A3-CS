@@ -19,7 +19,7 @@ const escaparHTML = (s) => String(s).replace(/[&<>"']/g, (c) => ({
 function createApp() {
   const app = express();
   const db = crearBD();
-  app.disable('x-powered-by');        // quita el encabezado que revela "Express"
+  app.disable('X-Powered-By');
   app.use(helmet()); 
   app.use(express.json());
 
