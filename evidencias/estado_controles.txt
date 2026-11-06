@@ -1,0 +1,11 @@
+
+Estado de los controles de CrediNube
+
+  ✔ Control 1 · Contenedor actualizado, sin secretos y sin root
+  ✔ Control 2 · Autorización por rol (S02)
+  ✔ Control 3 · Cada cliente solo ve su cuenta (S04, BOLA)
+  ✔ Control 4 · XSS y encabezados de seguridad (S11–S13)
+  ✔ Las 7 pruebas funcionales siguen en verde
+
+Controles listos: 4 de 4
+Recuerda: cada control necesita su ficha en docs/fichas_hallazgos.md con evidencia ANTES y DESPUÉS.
