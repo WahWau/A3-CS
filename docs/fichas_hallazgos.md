@@ -51,11 +51,11 @@ Las cuentas bancarias e información de los usuarios como sus roles.
 | Campo | Respuesta |
 |---|---|
 | Roles | Operador: C · Evidencia: A · Revisor: B |
-| **Encontrar** — ¿Qué estaba mal y dónde? (archivo y línea) | |
-| ¿Cómo lo encontraste? (prueba, matriz, lectura del código) | |
-| Evidencia ANTES (archivos en `evidencias/`) | |
+| **Encontrar** — ¿Qué estaba mal y dónde? (archivo y línea) |  |
+| ¿Cómo lo encontraste? (prueba, matriz, lectura del código) |  |
+| Evidencia ANTES (archivos en `evidencias/`) |  |
 | **Interpretar** — ¿Es falla de autenticación o de autorización? ¿Por qué? | |
-| ¿A quién afectaba y qué podía pasar? | |
+| ¿A quién afectaba y qué podía pasar? |  |
 | **Corregir** — ¿Qué cambiaste y por qué? | |
 | Commit | |
 | **Verificar** — Evidencia DESPUÉS | |
@@ -70,8 +70,8 @@ Las cuentas bancarias e información de los usuarios como sus roles.
 | Roles | Operador: A · Evidencia: B · Revisor: C |
 | **Encontrar** — ¿Qué estaba mal y dónde? | En el endpoint para obtener una cuenta. |
 | ¿Cómo lo encontraste? | Con los resultados de la matriz de prueba y el análisis con zap.  |
-| Evidencia ANTES (matriz y captura de ZAP) | |
-| **Interpretar** — ¿De quién eran los datos expuestos? ¿Qué datos? |en el ejemplo del prueba del usuario lus (usuario de prueba 102)|
+| Evidencia ANTES (matriz y captura de ZAP) (archivos en `evidencias/`) | [f3_matriz_antes.txt](https://github.com/WahWau/A3-CS/blob/main/evidencias/f3_matriz_antes.txt) y []() |
+| **Interpretar** — ¿De quién eran los datos expuestos? ¿Qué datos? | En el ejemplo del prueba del usuario Luis (user 102) |
 | ¿Respondes 403 o 404 a una cuenta ajena? ¿Por qué? | 404 para no confirmar la existencia de la cuenta 
 | **Corregir** — ¿Qué cambiaste y por qué? |validacion en la busqueda de una cuenta ; se compra el usuario eactual con el solcicitado |
 | Commit |808dc6b | [808dc6b](https://github.com/WahWau/A3-CS/tree/808dc6be7f3be2bda5fb6672f1e5c15670cd6968) |
