@@ -51,15 +51,16 @@ Las cuentas bancarias e información de los usuarios como sus roles.
 | Campo | Respuesta |
 |---|---|
 | Roles | Operador: C · Evidencia: A · Revisor: B |
-| **Encontrar** — ¿Qué estaba mal y dónde? (archivo y línea) |  |
-| ¿Cómo lo encontraste? (prueba, matriz, lectura del código) |  |
+| **Encontrar** — ¿Qué estaba mal y dónde? (archivo y línea) | Falta de validación en el endpoint `admin/usuarios` |
+| ¿Cómo lo encontraste? (prueba, matriz, lectura del código) | Fue un error identificado en la matriz de pruebas. |
 | Evidencia ANTES (archivos en `evidencias/`) |  |
-| **Interpretar** — ¿Es falla de autenticación o de autorización? ¿Por qué? | |
-| ¿A quién afectaba y qué podía pasar? |  |
-| **Corregir** — ¿Qué cambiaste y por qué? | |
-| Commit | |
-| **Verificar** — Evidencia DESPUÉS | |
-| ¿Qué NO cubre esta corrección? | |
+| **Interpretar** — ¿Es falla de autenticación o de autorización? ¿Por qué? | Es falta de autorización; sí se solicita un usuario registrado, pero no se valida el rol. |
+| ¿A quién afectaba y qué podía pasar? | Los usuarios con una cuenta podían acceder a la información de todos. |
+| **Corregir** — ¿Qué cambiaste y por qué? | Se añadió una función en las rutas que valida el rol de administrador cuando se requiere. |
+| Commit | [23b232b](https://github.com/WahWau/A3-CS/commit/23b232b58a598b381b01abbfc787d3d1415dd198) |
+| ¿Qué NO cubre esta corrección? | [f3_matriz_antes.txt](https://github.com/WahWau/A3-CS/blob/main/evidencias/f3_matriz_antes.txt)|
+| **Verificar** — Evidencia DESPUÉS |
+| ¿Qué NO cubre esta corrección? | Falsificación de tokens. |
 
 ---
 
