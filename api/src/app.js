@@ -43,8 +43,10 @@ function createApp() {
 
   // ---------- Cuentas ----------
   app.get('/api/cuentas/:id', autenticar, (req, res) => {
-    const c = db.prepare('SELECT * FROM cuentas WHERE id = ?').get(Number(req.params.id));
-    if (!c) return res.status(404).json({ error: 'No existe' });
+    const id = Number.parseInt(req.params.id, 10);
+    const c = db.prepare('SELECT id, clabe, saldo FROM cuentas WHERE id = ? AND usuario_id = ?')
+  .get(id, Number(req.user.sub));
+  if (!c) return res.status(404).json({ error: 'No encontrado' }); 
     res.json(c);
   });
 
