@@ -4,12 +4,23 @@
 const express = require('express');
 const jwt = require('jsonwebtoken');
 const { crearBD } = require('./db');
+const helmet = require('helmet'); 
 
 const SECRET = 'secreto123'; // TODO revisar
+
+const escaparHTML = (s) => String(s).replace(/[&<>"']/g, (c) => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;',
+}[c]));
 
 function createApp() {
   const app = express();
   const db = crearBD();
+  app.disable('x-powered-by');        // quita el encabezado que revela "Express"
+  app.use(helmet()); 
   app.use(express.json());
 
   // ---------- Middlewares de autenticación ----------
@@ -67,7 +78,7 @@ function createApp() {
     const q = req.query.q || '';
     res.send(`<!doctype html><html><body>
       <h1>Reportes CrediNube</h1>
-      <p>Resultados para: ${q}</p>
+      <p>Resultados para: ${escaparHTML(q)}</p>
     </body></html>`);
   });
 
