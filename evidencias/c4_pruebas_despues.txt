@@ -1,0 +1,40 @@
+
+> credinube-api@1.0.0 resumen
+> node --test --test-reporter=./test/reporter-resumen.mjs "test/*.test.js" || exit 0
+
+
+Resultado de las pruebas de CrediNube
+
+  ✔ health responde 200 sin token
+  ✔ login válido entrega un token
+  ✔ login inválido responde 401
+  ✔ ana puede consultar SU cuenta (101)
+  ✔ búsqueda legítima de cliente devuelve 1 resultado
+  ✔ admin puede listar usuarios
+  ✔ el reporte HTML muestra el término buscado (texto normal)
+  ✔ S01 · /api/admin/usuarios sin token → 401
+  ✔ S02 · /api/admin/usuarios con rol user → 403
+  ✔ S03 · /api/admin/usuarios con rol admin → 200
+  ✔ S04 · ana NO puede leer la cuenta 102 de luis (403 o 404)
+  ✖ S05 · el token emitido expira en ≤ 1 hora  [reto opcional]
+      → el token no tiene exp
+  ✖ S06 · token expirado → 401  [reto opcional]
+      → respondió 500, se esperaba 401
+  ✖ S07 · token con alg "none" → 401  [reto opcional]
+      → respondió 500, se esperaba 401
+  ✖ S08 · token firmado con otra clave → 401  [reto opcional]
+      → respondió 500, se esperaba 401
+  ✖ S09 · el secreto JWT no es el valor por defecto conocido  [reto opcional]
+      → respondió 200, se esperaba 401
+  ✖ S10 · nombre=' OR '1'='1 NO devuelve todos los clientes  [reto opcional]
+      → devolvió 4 registros
+  ✔ S11 · /reportes/buscar escapa <script>
+  ✔ S12 · respuesta HTML incluye Content-Security-Policy
+  ✔ S13 · encabezados: nosniff presente y X-Powered-By ausente
+  ✖ S14 · token malformado → 401 sin filtrar stack trace  [reto opcional]
+      → respondió 500, se esperaba 401
+  ✖ S15 · 6 intentos fallidos seguidos → 429  [reto opcional]
+      → respondió 401, se esperaba 429
+
+Total: 14 en verde · 8 en rojo (8 de seguridad, 0 funcionales)
+Controles obligatorios de la API completos ✔. Las pruebas en rojo restantes son retos opcionales.
