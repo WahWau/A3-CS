@@ -53,7 +53,7 @@ Las cuentas bancarias e información de los usuarios como sus roles.
 | Roles | Operador: C · Evidencia: A · Revisor: B |
 | **Encontrar** — ¿Qué estaba mal y dónde? (archivo y línea) | Falta de validación en el endpoint `admin/usuarios` |
 | ¿Cómo lo encontraste? (prueba, matriz, lectura del código) | Fue un error identificado en la matriz de pruebas. |
-| Evidencia ANTES (archivos en `evidencias/`) |  |
+| Evidencia ANTES (archivos en `evidencias/`) | [f3_matriz_antes.png](https://github.com/WahWau/A3-CS/blob/main/evidencias/f3_matriz_antes.png)  |
 | **Interpretar** — ¿Es falla de autenticación o de autorización? ¿Por qué? | Es falta de autorización; sí se solicita un usuario registrado, pero no se valida el rol. |
 | ¿A quién afectaba y qué podía pasar? | Los usuarios con una cuenta podían acceder a la información de todos. |
 | **Corregir** — ¿Qué cambiaste y por qué? | Se añadió una función en las rutas que valida el rol de administrador cuando se requiere. |
@@ -71,7 +71,7 @@ Las cuentas bancarias e información de los usuarios como sus roles.
 | Roles | Operador: A · Evidencia: B · Revisor: C |
 | **Encontrar** — ¿Qué estaba mal y dónde? | En el endpoint para obtener una cuenta. |
 | ¿Cómo lo encontraste? | Con los resultados de la matriz de prueba y el análisis con zap.  |
-| Evidencia ANTES (matriz y captura de ZAP) (archivos en `evidencias/`) | [f3_matriz_antes.txt](https://github.com/WahWau/A3-CS/blob/main/evidencias/f3_matriz_antes.txt) y []() |
+| Evidencia ANTES (matriz y captura de ZAP) (archivos en `evidencias/`) | [f3_matriz_antes.txt](https://github.com/WahWau/A3-CS/blob/main/evidencias/f3_matriz_antes.txt) y [f3_zap_alertas_antes.png](https://github.com/WahWau/A3-CS/blob/main/evidencias/f3_zap_alertas_antes.png) |
 | **Interpretar** — ¿De quién eran los datos expuestos? ¿Qué datos? | En el ejemplo del prueba del usuario Luis (user 102) |
 | ¿Respondes 403 o 404 a una cuenta ajena? ¿Por qué? | 404 para no confirmar la existencia de la cuenta 
 | **Corregir** — ¿Qué cambiaste y por qué? |validacion en la busqueda de una cuenta ; se compra el usuario eactual con el solcicitado |
