@@ -59,7 +59,7 @@ Las cuentas bancarias e información de los usuarios como sus roles.
 | **Corregir** — ¿Qué cambiaste y por qué? | Se añadió una función en las rutas que valida el rol de administrador cuando se requiere. |
 | Commit | [23b232b](https://github.com/WahWau/A3-CS/commit/23b232b58a598b381b01abbfc787d3d1415dd198) |
 | ¿Qué NO cubre esta corrección? | [f3_matriz_antes.txt](https://github.com/WahWau/A3-CS/blob/main/evidencias/f3_matriz_antes.txt) |
-| **Verificar** — Evidencia DESPUÉS |  |
+| **Verificar** — Evidencia DESPUÉS (archivo en `evidencias/`) | [f3_matriz_despues.txt](https://github.com/WahWau/A3-CS/blob/main/evidencias/f3_matriz_despues.txt) |
 | ¿Qué NO cubre esta corrección? | Falsificación de tokens. |
 
 ---
