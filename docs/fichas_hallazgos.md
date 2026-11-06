@@ -91,7 +91,7 @@ Las cuentas bancarias e información de los usuarios como sus roles.
 | Evidencia ANTES (reporte ZAP; archivo en `evidencias/`) | [f3_zap_alertas_antes.png](https://github.com/WahWau/A3-CS/blob/main/evidencias/f3_zap_alertas_antes.png) |
 | **Interpretar** — ¿A quién afecta: al servidor o al usuario que abre el enlace? ¿Qué podría pasar? | A la persona que abre el enlace, podría extraer las contraseñas o datos del usuario y redirigirlas a otro sitio. |
 | **Corregir** — ¿Qué cambiaste y por qué? | Escapado de caracteres utilizados en scripts e implementación de Helmet. |
-| Commit | (df443ec)[https://github.com/WahWau/A3-CS/commit/df443ecb5f10fedbd4caae290846b0bd1df5e950] |
+| Commit | [df443ec](https://github.com/WahWau/A3-CS/commit/df443ecb5f10fedbd4caae290846b0bd1df5e950) |
 | **Verificar** — Evidencia DESPUÉS (reporte ZAP y pruebas S11–S13; archivos en `evidencias/`) | [c4_zap_despues.html](https://github.com/WahWau/A3-CS/blob/main/evidencias/c4_zap_despues.html), [c4_pruebas_despues.txt](https://github.com/WahWau/A3-CS/blob/main/evidencias/c4_pruebas_despues.txt) |
 | ¿Qué alerta quedó en el reporte DESPUÉS? ¿Es verdadera, falso positivo o informativa? | Directiva Wildcard, de riesgo medio (ID 10055-4); es verdadera. |
 | Investiga (respuesta y fuente) | Ocurre cuando se implementa la cabecera Content-Security-Policy pero no se configura o se hace de forma deficiente (zaproxt.org, 2026). |
