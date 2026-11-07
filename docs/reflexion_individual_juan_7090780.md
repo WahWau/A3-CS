@@ -1,4 +1,4 @@
-# Reflexión individual · Nombre: ____________________ · Equipo ___
+# Reflexión individual · Nombre: Juan Manuel Díaz Rivas - 7090780 · Equipo JDM
 
 Responde con tus palabras (media página a una página en total). No hay respuestas correctas o incorrectas:
 se valora que sea honesta y concreta, con ejemplos de lo que hiciste.
