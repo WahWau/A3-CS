@@ -104,15 +104,16 @@ Marca con ✔ el método que detectó cada hallazgo.
 
 | Hallazgo | Leer el código o el archivo | Trivy | Pruebas automatizadas | Prueba manual (matriz) | ZAP |
 |---|---|---|---|---|---|
-| Vulnerabilidades (CVE) de la imagen base | | | | | |
-| Secreto dentro de la imagen | | | | | |
-| Contenedor que corre como root | | | | | |
-| Usuario normal en ruta de administrador (S02) | | | | | |
-| Cuenta ajena visible (BOLA, S04) | | | | | |
-| XSS reflejado (S11) | | | | | |
-| Encabezados de seguridad ausentes (S12, S13) | | | | | |
+| Vulnerabilidades (CVE) de la imagen base | | ✔ | | | |
+| Secreto dentro de la imagen | ✔ | | | | |
+| Contenedor que corre como root | | ✔ | | | |
+| Usuario normal en ruta de administrador (S02) | | | ✔ | ✔ | |
+| Cuenta ajena visible (BOLA, S04) | | | | ✔ | ✔ |
+| XSS reflejado (S11) | | | | | ✔ |
+| Encabezados de seguridad ausentes (S12, S13) | | | ✔ | | ✔ |
 
 **Conclusión del equipo (3 a 5 líneas):** ¿qué no detecta cada método? ¿Por qué se necesitan varios?
+Cada método está limitado a un área o busca vulnerabilidades diferentes: lógica del negocio, parámetros en las respuestas y solicitudes, seguridad en los endpoints, etc. Es importante tener varias herramientas para cubrir el funcionamiento completo del software: desde la imagen y el código hasta la página en vivo.
 
 ---
 
